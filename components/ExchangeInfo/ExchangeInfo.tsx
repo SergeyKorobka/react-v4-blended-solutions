@@ -21,7 +21,7 @@ export function ExchangeInfo({
 
         <p className={styles.details}>
           at the rate of
-          <span className={styles.accent}> {rate}</span>
+          <span className={styles.accent}> {rate.toFixed(4)}</span>
         </p>
 
         <p className={styles.title}>

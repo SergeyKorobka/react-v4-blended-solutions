@@ -1,6 +1,5 @@
 import { cacheLife } from "next/cache";
 import type {
-  ConvertResponse,
   ExchangeInfo,
   ExchangeQuery,
   LatestRatesResponse,
@@ -24,24 +23,24 @@ export async function getLatestRates() {
   return data.rates;
 }
 
-export async function convertCurrency({ amount, from, to }: ExchangeQuery) {
-  const params = new URLSearchParams({ from, to, amount: String(amount) });
+// Ендпоінт /convert на безкоштовному тарифі apilayer недоступний, тому
+// конвертуємо за курсами з getLatestRates. Курси приходять відносно однієї
+// валюти бекенда, тож курс from → to — це rates[to] / rates[from].
+// Курси кешовані, тому конвертація не витрачає запитів до API.
+export async function convertCurrency({
+  amount,
+  from,
+  to,
+}: ExchangeQuery): Promise<ExchangeInfo> {
+  const rates = await getLatestRates();
+  const fromRate = rates[from];
+  const toRate = rates[to];
 
-  const res = await fetch(`${API_URL}/convert?${params}`, {
-    headers: { apikey: process.env.API_LAYER_API_KEY ?? "" },
-  });
-
-  if (!res.ok) {
-    throw new Error("Failed to convert currency");
+  if (!fromRate || !toRate) {
+    throw new Error("Unknown currency code");
   }
 
-  const data: ConvertResponse = await res.json();
+  const rate = toRate / fromRate;
 
-  const exchangeInfo: ExchangeInfo = {
-    ...data.query,
-    rate: data.info.rate,
-    result: data.result,
-  };
-
-  return exchangeInfo;
+  return { amount, from, to, rate, result: amount * rate };
 }

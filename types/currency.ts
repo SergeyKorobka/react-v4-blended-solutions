@@ -9,12 +9,6 @@ export type ExchangeInfo = ExchangeQuery & {
   result: number;
 };
 
-export type ConvertResponse = {
-  query: ExchangeQuery;
-  info: { rate: number };
-  result: number;
-};
-
 export type Rates = Record<string, number>;
 
 export type LatestRatesResponse = {
