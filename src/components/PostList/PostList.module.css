@@ -14,9 +14,16 @@
   box-shadow: var(--shadow-small);
 }
 
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
 .category {
   display: inline-block;
-  margin-bottom: 8px;
   padding: 2px 10px;
   border-radius: 12px;
   background: var(--color-tagBackground);
@@ -33,4 +40,29 @@
 .body {
   margin: 0;
   color: var(--color-dark);
+}
+
+.actions {
+  display: flex;
+  gap: 4px;
+}
+
+.iconButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background-color: transparent;
+  color: var(--color-gray);
+  cursor: pointer;
+  transition: color var(--animation-cubicBezier);
+
+  &:hover,
+  &:focus-visible {
+    color: var(--color-accent);
+  }
 }

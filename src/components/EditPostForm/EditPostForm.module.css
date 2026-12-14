@@ -1,0 +1,84 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.heading {
+  margin: 0;
+  font-size: var(--font-large);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.label {
+  font-size: var(--font-small);
+  font-weight: 700;
+}
+
+.input,
+.textarea {
+  padding: 10px 12px;
+  border: 1px solid var(--color-gray);
+  border-radius: 4px;
+  font: inherit;
+  outline: none;
+  transition: border-color var(--animation-cubicBezier);
+
+  &:focus {
+    border-color: var(--color-accent);
+  }
+}
+
+.textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.error {
+  margin: 0;
+  font-size: var(--font-small);
+  color: var(--color-red);
+}
+
+.formError {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 4px;
+  background-color: var(--color-light);
+  color: var(--color-red);
+}
+
+.buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.button {
+  padding: 10px 24px;
+  border: none;
+  border-radius: 4px;
+  background-color: var(--color-accent);
+  font: inherit;
+  color: var(--color-white);
+  cursor: pointer;
+
+  &:disabled {
+    background-color: var(--color-gray);
+    cursor: not-allowed;
+  }
+}
+
+.cancelButton {
+  padding: 10px 24px;
+  border: 1px solid var(--color-gray);
+  border-radius: 4px;
+  background-color: transparent;
+  font: inherit;
+  color: var(--color-dark);
+  cursor: pointer;
+}
