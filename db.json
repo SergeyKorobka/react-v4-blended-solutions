@@ -1,0 +1,45 @@
+{
+  "categories": [
+    { "id": "news", "name": "News" },
+    { "id": "tutorial", "name": "Tutorial" },
+    { "id": "opinion", "name": "Opinion" }
+  ],
+  "posts": [
+    {
+      "id": "1",
+      "title": "Why types matter",
+      "body": "TypeScript catches mistakes before the code runs and makes the editor suggest the right names.",
+      "category": "tutorial"
+    },
+    {
+      "id": "2",
+      "title": "Forms without extra renders",
+      "body": "React Hook Form keeps field values in the fields themselves, so the component does not render on every letter.",
+      "category": "tutorial"
+    },
+    {
+      "id": "3",
+      "title": "Our team moved to Vite",
+      "body": "The dev server now starts in a second, and the build is several times faster.",
+      "category": "news"
+    },
+    {
+      "id": "4",
+      "title": "Next.js renders on the server",
+      "body": "The server sends HTML with the page content, and the browser shows it before JavaScript loads.",
+      "category": "news"
+    },
+    {
+      "id": "5",
+      "title": "State belongs in the URL",
+      "body": "When search and filters live in the address, a link opens the same list for anyone you send it to.",
+      "category": "opinion"
+    },
+    {
+      "id": "6",
+      "title": "Server Actions in practice",
+      "body": "A form calls a function that runs on the server, and the page shows fresh data after revalidatePath.",
+      "category": "tutorial"
+    }
+  ]
+}
