@@ -1,3 +1,13 @@
+import { Container } from "@/components/Container/Container";
+import { Section } from "@/components/Section/Section";
+import { ExchangeForm } from "@/components/ExchangeForm/ExchangeForm";
+
 export default function HomePage() {
-  return <h1>Posts on Next.js</h1>;
+  return (
+    <Section>
+      <Container>
+        <ExchangeForm />
+      </Container>
+    </Section>
+  );
 }

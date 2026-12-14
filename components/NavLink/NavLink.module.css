@@ -1,0 +1,21 @@
+.link {
+  padding: 6px 12px;
+  border-radius: 4px;
+  color: var(--color-light);
+  font-size: var(--font-medium);
+  font-weight: 700;
+  text-transform: uppercase;
+  transition:
+    color var(--animation-cubicBezier),
+    background-color var(--animation-cubicBezier);
+
+  &:hover,
+  &:focus-visible {
+    color: var(--color-accent);
+  }
+
+  &[aria-current="page"] {
+    color: var(--color-white);
+    background-color: var(--color-accent);
+  }
+}
