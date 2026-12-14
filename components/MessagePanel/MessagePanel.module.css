@@ -1,0 +1,25 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 32px 24px;
+  border-radius: 8px;
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-small);
+  text-align: center;
+}
+
+.title {
+  font-size: var(--font-large);
+}
+
+.text {
+  color: var(--color-gray);
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}

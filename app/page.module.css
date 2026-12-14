@@ -1,0 +1,21 @@
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 40px 32px;
+  border-radius: 8px;
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-medium);
+}
+
+.caption {
+  font-size: var(--font-small);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.text {
+  font-size: var(--font-medium);
+}

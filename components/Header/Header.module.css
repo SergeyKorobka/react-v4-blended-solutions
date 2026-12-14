@@ -1,0 +1,36 @@
+.header {
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-small);
+}
+
+.container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16px 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--font-medium);
+  font-weight: 700;
+}
+
+.logoIcon {
+  display: flex;
+  color: var(--color-accent);
+}
+
+.nav {
+  display: flex;
+  gap: 20px;
+}
+
+.navFallback {
+  color: var(--color-gray);
+}

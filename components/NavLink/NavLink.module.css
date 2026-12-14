@@ -1,0 +1,10 @@
+.link {
+  color: var(--color-gray);
+  transition: color var(--animation-cubicBezier);
+
+  &:hover,
+  &:focus-visible,
+  &[aria-current="page"] {
+    color: var(--color-accent);
+  }
+}

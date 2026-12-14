@@ -1,0 +1,21 @@
+.box {
+  flex-grow: 1;
+}
+
+.inputWrapper {
+  position: relative;
+}
+
+.input {
+  width: 100%;
+  padding-left: 38px;
+}
+
+.icon {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  color: var(--color-gray);
+  pointer-events: none;
+}
