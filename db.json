@@ -1,8 +1,17 @@
 {
   "categories": [
-    { "id": "news", "name": "News" },
-    { "id": "tutorial", "name": "Tutorial" },
-    { "id": "opinion", "name": "Opinion" }
+    {
+      "id": "news",
+      "name": "News"
+    },
+    {
+      "id": "tutorial",
+      "name": "Tutorial"
+    },
+    {
+      "id": "opinion",
+      "name": "Opinion"
+    }
   ],
   "posts": [
     {
@@ -39,6 +48,30 @@
       "id": "6",
       "title": "Server Actions in practice",
       "body": "A form calls a function that runs on the server, and the page shows fresh data after revalidatePath.",
+      "category": "tutorial"
+    },
+    {
+      "id": "7",
+      "title": "Suspense shows the page faster",
+      "body": "The static part of the page arrives at once, and the list appears as soon as the data is ready.",
+      "category": "tutorial"
+    },
+    {
+      "id": "8",
+      "title": "Pagination with plain links",
+      "body": "Previous and Next are links to the same address with another page number, so they open in a new tab too.",
+      "category": "opinion"
+    },
+    {
+      "id": "9",
+      "title": "Categories are cached for an hour",
+      "body": "Categories rarely change, so the app asks the server for them once and reuses the result.",
+      "category": "news"
+    },
+    {
+      "id": "10",
+      "title": "Validate data on the server",
+      "body": "A Server Action checks the values with the same Zod schema as the form, because a request can skip the form.",
       "category": "tutorial"
     }
   ]

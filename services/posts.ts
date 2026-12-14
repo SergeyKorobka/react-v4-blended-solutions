@@ -1,4 +1,11 @@
-import type { Post, PostPayload, PostsQuery } from "@/types/post";
+import type {
+  Post,
+  PostPayload,
+  PostsQuery,
+  PostsResponse,
+} from "@/types/post";
+
+const PER_PAGE = 4;
 
 export async function getPosts(query: PostsQuery) {
   const searchParams = new URLSearchParams();
@@ -11,14 +18,30 @@ export async function getPosts(query: PostsQuery) {
     searchParams.set("category", query.category);
   }
 
+  // json-server віддає сторінку, якщо є _page і _per_page.
+  // Номер, який не є цілим додатним числом, замінюємо першою сторінкою.
+  const requestedPage = Number(query.page);
+  const pageNumber =
+    Number.isInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
+
+  searchParams.set("_page", String(pageNumber));
+  searchParams.set("_per_page", String(PER_PAGE));
+
   const res = await fetch(`${process.env.API_URL}/posts?${searchParams}`);
 
   if (!res.ok) {
     throw new Error("Failed to load posts");
   }
 
-  const posts: Post[] = await res.json();
-  return posts;
+  const data: PostsResponse = await res.json();
+
+  // Номер сторінки, яку віддав json-server: якщо запитаний номер більший
+  // за кількість сторінок, він віддає останню.
+  return {
+    posts: data.data,
+    page: data.next ? data.next - 1 : data.last,
+    totalPages: data.pages,
+  };
 }
 
 export async function getPostById(id: string) {

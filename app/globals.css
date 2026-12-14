@@ -80,7 +80,8 @@ a {
     background-color var(--animation-cubicBezier),
     color var(--animation-cubicBezier);
 
-  &:disabled {
+  &:disabled,
+  &[aria-disabled="true"] {
     background-color: var(--color-gray);
     border-color: var(--color-gray);
     color: var(--color-white);

@@ -8,6 +8,7 @@ import { PostList } from "@/components/PostList/PostList";
 import { SearchBox } from "@/components/SearchBox/SearchBox";
 import { CategoryFilter } from "@/components/CategoryFilter/CategoryFilter";
 import { MessagePanel } from "@/components/MessagePanel/MessagePanel";
+import { Pagination } from "@/components/Pagination/Pagination";
 import styles from "./page.module.css";
 
 export default function PostsPage({ searchParams }: PageProps<"/posts">) {
@@ -33,9 +34,11 @@ async function PostsContent({ searchParams }: PostsContentProps) {
   const query = await searchParams;
   const search = getSearchParam(query.search);
   const category = getSearchParam(query.category);
+  const requestedPage = getSearchParam(query.page);
+  const filters = { search, category };
 
-  const [posts, categories] = await Promise.all([
-    getPosts({ search, category }),
+  const [{ posts, page, totalPages }, categories] = await Promise.all([
+    getPosts({ ...filters, page: requestedPage }),
     getCategories(),
   ]);
 
@@ -57,6 +60,9 @@ async function PostsContent({ searchParams }: PostsContentProps) {
             New post
           </Link>
         </MessagePanel>
+      )}
+      {posts.length > 0 && totalPages > 1 && (
+        <Pagination page={page} totalPages={totalPages} filters={filters} />
       )}
     </>
   );

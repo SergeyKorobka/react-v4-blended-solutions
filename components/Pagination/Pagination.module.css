@@ -1,0 +1,14 @@
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.info {
+  color: var(--color-gray);
+}
+
+.info strong {
+  color: var(--color-dark);
+}
