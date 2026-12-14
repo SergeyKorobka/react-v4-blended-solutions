@@ -4,17 +4,18 @@ import { useEffect, useId } from "react";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import type { Category } from "@/types/post";
+import type { Category, Post } from "@/types/post";
 import { postFormSchema, type PostFormValues } from "@/schemas/posts";
-import { createPostAction } from "@/actions/posts";
+import { createPostAction, updatePostAction } from "@/actions/posts";
 import styles from "./PostForm.module.css";
 
 type PostFormProps = {
   title: string;
   categories: Category[];
+  post?: Post;
 };
 
-export function PostForm({ title, categories }: PostFormProps) {
+export function PostForm({ title, categories, post }: PostFormProps) {
   const titleId = useId();
   const bodyId = useId();
   const categoryId = useId();
@@ -29,18 +30,26 @@ export function PostForm({ title, categories }: PostFormProps) {
     resolver: zodResolver(postFormSchema),
     mode: "onTouched",
     defaultValues: {
-      title: "",
-      body: "",
-      category: "",
+      title: post?.title ?? "",
+      body: post?.body ?? "",
+      category: post?.category ?? "",
     },
   });
 
+  const isNew = !post;
+
   useEffect(() => {
+    if (!isNew) {
+      return;
+    }
+
     return () => reset();
-  }, [reset]);
+  }, [isNew, reset]);
 
   const handleFormSubmit = async (values: PostFormValues) => {
-    const result = await createPostAction(values);
+    const result = post
+      ? await updatePostAction(post.id, values)
+      : await createPostAction(values);
 
     setError("root", { message: result.error });
   };
@@ -124,7 +133,10 @@ export function PostForm({ title, categories }: PostFormProps) {
         >
           {isSubmitting ? "Saving…" : "Save post"}
         </button>
-        <Link className="button buttonGhost" href="/posts">
+        <Link
+          className="button buttonGhost"
+          href={post ? `/posts/${post.id}` : "/posts"}
+        >
           Cancel
         </Link>
       </div>
